@@ -77,7 +77,6 @@ function BgLayer({
           src={src}
           alt=""
           fill
-          priority={index === 0}
           sizes="100vw"
           className="object-cover"
         />
