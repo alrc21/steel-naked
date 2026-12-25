@@ -34,16 +34,18 @@ const organizationJsonLd = {
 // sections below (~310 KB) download at a higher priority and hold it back.
 // Under 640px they wait for the load event or the first scroll; meanwhile the
 // text uses the same metric-matched fallbacks `font-display: swap` shows.
-const fontGateCss =
-  "@media (max-width:639px) and (scripting:enabled){:root:not([data-fonts]){--font-display:'graphikWide Fallback';--font-sans:'spaceGrotesk Fallback';--font-mono:'spaceMono Fallback'}}";
-const fontGateJs =
-  "for(const e of['load','scroll'])addEventListener(e,()=>{document.documentElement.dataset.fonts=''},{once:true})";
+// Brutally Permanent waits too, for its photo: its height is fixed (vh), so
+// skipping its content moves nothing.
+const belowFoldCss =
+  "@media (max-width:639px) and (scripting:enabled){:root:not([data-ready]){--font-display:'graphikWide Fallback';--font-sans:'spaceGrotesk Fallback';--font-mono:'spaceMono Fallback'}:root:not([data-ready]) #brutally-permanent{content-visibility:hidden}}";
+const belowFoldJs =
+  "for(const e of['load','scroll'])addEventListener(e,()=>{document.documentElement.dataset.ready=''},{once:true})";
 
 export default function Home() {
   return (
     <main className="relative">
-      <style dangerouslySetInnerHTML={{ __html: fontGateCss }} />
-      <script dangerouslySetInnerHTML={{ __html: fontGateJs }} />
+      <style dangerouslySetInnerHTML={{ __html: belowFoldCss }} />
+      <script dangerouslySetInnerHTML={{ __html: belowFoldJs }} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
