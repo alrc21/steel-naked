@@ -30,9 +30,20 @@ const organizationJsonLd = {
   address: { '@type': 'PostalAddress', addressLocality: 'Valencia', addressCountry: 'ES' },
 };
 
+// Phones open on the hero photo with no text in view, but the fonts of the
+// sections below (~310 KB) download at a higher priority and hold it back.
+// Under 640px they wait for the load event or the first scroll; meanwhile the
+// text uses the same metric-matched fallbacks `font-display: swap` shows.
+const fontGateCss =
+  "@media (max-width:639px) and (scripting:enabled){:root:not([data-fonts]){--font-display:'graphikWide Fallback';--font-sans:'spaceGrotesk Fallback';--font-mono:'spaceMono Fallback'}}";
+const fontGateJs =
+  "for(const e of['load','scroll'])addEventListener(e,()=>{document.documentElement.dataset.fonts=''},{once:true})";
+
 export default function Home() {
   return (
     <main className="relative">
+      <style dangerouslySetInnerHTML={{ __html: fontGateCss }} />
+      <script dangerouslySetInnerHTML={{ __html: fontGateJs }} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
